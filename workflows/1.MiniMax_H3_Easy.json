@@ -1,0 +1,1268 @@
+{
+  "id": "594552d6-9e64-44e3-b347-f225aa52dab3",
+  "revision": 0,
+  "last_node_id": 35,
+  "last_link_id": 39,
+  "nodes": [
+    {
+      "id": 6,
+      "type": "RandomNoise",
+      "pos": [
+        1309.2342579242245,
+        -649.4176664218621
+      ],
+      "size": [
+        260,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RandomNoise",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "widgets_values": [
+        513477119655462,
+        "randomize"
+      ],
+      "widgets_values_named": {
+        "noise_seed": 513477119655462,
+        "control_after_generate": "randomize"
+      }
+    },
+    {
+      "id": 8,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1317.694089151259,
+        -399.07143794829506
+      ],
+      "size": [
+        257.375,
+        114
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 7
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 8
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 9
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 10
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            11
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        1615.7852593738862,
+        -433.88337637748145
+      ],
+      "size": [
+        225,
+        60.765625
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecodeAudio",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 12
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "VAEDecode",
+      "pos": [
+        1615.6750646482865,
+        -330.97161248450425
+      ],
+      "size": [
+        225,
+        55.5
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecode",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 11
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "type": "CreateVideo",
+      "pos": [
+        1831.0140950018085,
+        -412.88721252233904
+      ],
+      "size": [
+        225,
+        174
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CreateVideo",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 15
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 18
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            17,
+            28
+          ]
+        }
+      ],
+      "widgets_values": [
+        24,
+        8,
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "bit_depth": 8,
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      }
+    },
+    {
+      "id": 25,
+      "type": "RAMCleanup",
+      "pos": [
+        2164.420828852858,
+        -412.8756481741815
+      ],
+      "size": [
+        270,
+        170
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RAMCleanup",
+        "cnr_id": "comfyui_memory_cleanup",
+        "ver": "1.1.1",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "inputs": [
+        {
+          "name": "anything",
+          "shape": 7,
+          "type": "*",
+          "link": 28
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        true,
+        true,
+        true,
+        3
+      ],
+      "widgets_values_named": {
+        "clean_file_cache": true,
+        "clean_processes": true,
+        "clean_dlls": true,
+        "retry_times": 3
+      }
+    },
+    {
+      "id": 1,
+      "type": "MiniMaxH3EasyLoader",
+      "pos": [
+        546.7615291045881,
+        -794.4432085375646
+      ],
+      "size": [
+        470.53125,
+        198
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MiniMaxH3EasyLoader",
+        "cnr_id": "comfyui-minimaxh3-easy",
+        "ver": "1658798be6a8ac004aa3a3973b29a41d3e036abc"
+      },
+      "inputs": [
+        {
+          "label": "FL2VA 模型",
+          "name": "fl2va_model",
+          "type": "COMBO",
+          "widget": {
+            "name": "fl2va_model"
+          },
+          "link": null
+        },
+        {
+          "label": "REF2VA 模型",
+          "name": "ref2va_model",
+          "type": "COMBO",
+          "widget": {
+            "name": "ref2va_model"
+          },
+          "link": null
+        },
+        {
+          "label": "文本编码器",
+          "name": "text_encoder",
+          "type": "COMBO",
+          "widget": {
+            "name": "text_encoder"
+          },
+          "link": null
+        },
+        {
+          "label": "视频 VAE",
+          "name": "video_vae",
+          "type": "COMBO",
+          "widget": {
+            "name": "video_vae"
+          },
+          "link": null
+        },
+        {
+          "label": "音频 VAE",
+          "name": "audio_vae",
+          "type": "COMBO",
+          "widget": {
+            "name": "audio_vae"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "h3_bundle",
+          "type": "MINIMAX_H3_BUNDLE",
+          "links": [
+            35
+          ]
+        }
+      ],
+      "widgets_values": [
+        "minimax_h3_fl2va_int8_convrot.safetensors",
+        "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax_h3_video_vae_fp16.safetensors",
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "fl2va_model": "minimax_h3_fl2va_int8_convrot.safetensors",
+        "ref2va_model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "text_encoder": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "video_vae": "minimax_h3_video_vae_fp16.safetensors",
+        "audio_vae": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    {
+      "id": 5,
+      "type": "BasicScheduler",
+      "pos": [
+        1052.3691987121597,
+        -384.2105038067817
+      ],
+      "size": [
+        225,
+        118
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "BasicScheduler",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 38
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "widgets_values": [
+        "simple",
+        8,
+        1
+      ],
+      "widgets_values_named": {
+        "scheduler": "simple",
+        "steps": 8,
+        "denoise": 1
+      }
+    },
+    {
+      "id": 7,
+      "type": "KSamplerSelect",
+      "pos": [
+        1339.0886569013,
+        -505.15910868695187
+      ],
+      "size": [
+        225,
+        62
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSamplerSelect",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "widgets_values": [
+        "euler"
+      ],
+      "widgets_values_named": {
+        "sampler_name": "euler"
+      }
+    },
+    {
+      "id": 4,
+      "type": "BasicGuider",
+      "pos": [
+        1068.6885600251321,
+        -480.5332819402054
+      ],
+      "size": [
+        226.921875,
+        61.875
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "BasicGuider",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 37
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "type": "MiniMaxH3EasyOutput",
+      "pos": [
+        1069.4651268226344,
+        -653.3395429947946
+      ],
+      "size": [
+        225,
+        138
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MiniMaxH3EasyOutput",
+        "cnr_id": "comfyui-minimaxh3-easy",
+        "ver": "1658798be6a8ac004aa3a3973b29a41d3e036abc"
+      },
+      "inputs": [
+        {
+          "label": "H3 Context",
+          "name": "h3_context",
+          "type": "MINIMAX_H3_CONTEXT",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Conditioning",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            5
+          ]
+        },
+        {
+          "label": "Latent",
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            6
+          ]
+        },
+        {
+          "label": "Video VAE",
+          "name": "video_vae",
+          "type": "VAE",
+          "links": [
+            13
+          ]
+        },
+        {
+          "label": "Audio VAE",
+          "name": "audio_vae",
+          "type": "VAE",
+          "links": [
+            14
+          ]
+        },
+        {
+          "label": "FPS",
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        570.6450725662371,
+        -491.9315226248658
+      ],
+      "size": [
+        443.03125,
+        90
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 27
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            36
+          ]
+        }
+      ],
+      "widgets_values": [
+        "minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
+        1
+      ],
+      "widgets_values_named": {
+        "lora_name": "minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
+        "strength_model": 1
+      }
+    },
+    {
+      "id": 34,
+      "type": "ModelAttentionBackend",
+      "pos": [
+        700.4653442027225,
+        -346.2634792023769
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ModelAttentionBackend",
+        "cnr_id": "comfy-core",
+        "ver": "0.32.0"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 36
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            37,
+            38
+          ]
+        }
+      ],
+      "widgets_values": [
+        "comfy kitchen attention"
+      ],
+      "widgets_values_named": {
+        "attention": "comfy kitchen attention"
+      }
+    },
+    {
+      "id": 12,
+      "type": "SaveVideo",
+      "pos": [
+        643.7774868153882,
+        -150.71278595367426
+      ],
+      "size": [
+        508,
+        106
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveVideo",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "2026-12-13-丧尸爆发两姐弟/MiniMaxH3_Easy",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "2026-12-13-丧尸爆发两姐弟/MiniMaxH3_Easy",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "type": "MiniMaxH3Easy",
+      "pos": [
+        -16.666949170912066,
+        -594.5526024205521
+      ],
+      "size": [
+        418.6661784362793,
+        385.91364096069333
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MiniMaxH3Easy",
+        "minimax_h3_virtual_media_links": [],
+        "cnr_id": "comfyui-minimaxh3-easy",
+        "ver": "1658798be6a8ac004aa3a3973b29a41d3e036abc",
+        "minimax_h3_prompt_reference_doc": {
+          "version": 1,
+          "text": "subject_definitions:\r\n<Subject 1> is the child photographed in <Picture 1>. Preserve the child's recognizable facial identity and visible features from <Picture 1>, including face shape, eyes, eyebrows, nose, mouth, ears, hairline and skin tone.\r\n<Subject 2> is the child photographed in <Picture 2>. Preserve the child's recognizable facial identity and visible features from <Picture 2>, including face shape, eyes, eyebrows, nose, mouth, ears, hairline and skin tone.\r\n\r\nsummary:\r\n[reference generation + audio reference] A calm ten-second live-action shot of two siblings sheltering inside a dim empty shop while a warm community shelter light remains visible at a distance.\r\n\r\nretention_analysis:\r\nVisual: fully_preserved. Preserve the facial identity and hairstyle of Subject 1 and Subject 2 from <Picture 1> and <Picture 2>.\r\nAudio: reference. Use <Audio 1> only for Subject 2's voice timbre and gentle speaking tone.\r\n\r\ndetailed_description:\r\nCinematic live-action footage with soft motivated light and subtle film grain. Real human skin with natural texture, real fabric and hair, true-to-life color and proportions.\r\n[Shot 1]\r\nBegin at the children's eye level with a restrained chest-up two-shot inside the dim empty shop. Both children stand or remain close beside the stationary interior side of the rolling shutter. Subject 1 wears everyday full clothing consistent with the reference and stays close to Subject 2. Subject 2 also wears everyday full clothing consistent with the reference and scene. Subject 1 lightly but tensely holds the edge of Subject 2's sleeve with one hand; the hold communicates unease without tugging, pulling, or restricting her movement. Subject 2 turns toward him with a calm, reassuring expression and keeps her attention close to him.\r\nSubject 2 then shifts her eyes only slightly toward a narrow opening in the shutter, where a distant community shelter entrance glows with warm light. A non-speaking attendant may appear only as a small, indistinct presence at the distant entrance, with no identifying details. The street beyond remains distant and unreadable, with only soft indistinct shapes; no figure approaches, no threat becomes visible, and the shutter remains closed and stationary.\r\nNear the midpoint, Subject 2 turns only slightly toward Subject 1 and gives him one restrained reassuring look. She then delivers the only line in this shot: <Subject 2> (S1) says slowly and softly, <d>看见那盏灯了吗？</d> Use <Audio 1> only to reference her natural childlike timbre and gentle delivery. Keep her mouth movement natural and synchronized only to this line, without exaggerated widening, facial stretching, or sudden head movement. Subject 1 listens with his mouth closed and does not speak. End with Subject 2 looking toward the warm shelter light and Subject 1 remaining close beside her inside the shop.\r\nUse one very slow eye-level camera drift with no cut, reset, zoom reversal, or location change. Keep both faces clear and unobstructed throughout. The final frame remains calm and readable: the shutter is closed behind them, the warm shelter light is visible ahead, and neither child moves outside.\r\n\r\noverall_soundscape:\r\nSoft room tone, a faint distant exterior hush, one low indistinct sound from far away, a subtle fabric rustle, and Subject 2's quiet line. Keep every sound restrained and non-startling. No other voices. No music.\r\n\r\nnon_diegetic_music:\r\nN/A\n",
+          "parts": [
+            {
+              "type": "text",
+              "text": "subject_definitions:\r\n<Subject 1> is the child photographed in "
+            },
+            {
+              "type": "mention",
+              "token": "@图片1",
+              "tag": "<Picture 1>",
+              "label": "图片1",
+              "fullLabel": "图片_20261115153506_41_2.jpg",
+              "filename": "图片_20261115153506_41_2.jpg",
+              "mediaType": "image",
+              "referenceMode": "index",
+              "ordinal": 1,
+              "mediaIndex": 1,
+              "sourceId": 35,
+              "sourceSlot": 0,
+              "previewUrl": "/view?filename=%E5%9B%BE%E7%89%87_20261115153506_41_2.jpg&type=input"
+            },
+            {
+              "type": "text",
+              "text": ". Preserve the child's recognizable facial identity and visible features from "
+            },
+            {
+              "type": "mention",
+              "token": "@图片1",
+              "tag": "<Picture 1>",
+              "label": "图片1",
+              "fullLabel": "图片_20261115153506_41_2.jpg",
+              "filename": "图片_20261115153506_41_2.jpg",
+              "mediaType": "image",
+              "referenceMode": "index",
+              "ordinal": 1,
+              "mediaIndex": 1,
+              "sourceId": 35,
+              "sourceSlot": 0,
+              "previewUrl": "/view?filename=%E5%9B%BE%E7%89%87_20261115153506_41_2.jpg&type=input"
+            },
+            {
+              "type": "text",
+              "text": ", including face shape, eyes, eyebrows, nose, mouth, ears, hairline and skin tone.\r\n<Subject 2> is the child photographed in "
+            },
+            {
+              "type": "mention",
+              "token": "@图片2",
+              "tag": "<Picture 2>",
+              "label": "图片2",
+              "fullLabel": "图片_20261115153508_43_2.jpg",
+              "filename": "图片_20261115153508_43_2.jpg",
+              "mediaType": "image",
+              "referenceMode": "index",
+              "ordinal": 2,
+              "mediaIndex": 2,
+              "sourceId": 35,
+              "sourceSlot": 0,
+              "previewUrl": "/view?filename=%E5%9B%BE%E7%89%87_20261115153508_43_2.jpg&type=input"
+            },
+            {
+              "type": "text",
+              "text": ". Preserve the child's recognizable facial identity and visible features from "
+            },
+            {
+              "type": "mention",
+              "token": "@图片2",
+              "tag": "<Picture 2>",
+              "label": "图片2",
+              "fullLabel": "图片_20261115153508_43_2.jpg",
+              "filename": "图片_20261115153508_43_2.jpg",
+              "mediaType": "image",
+              "referenceMode": "index",
+              "ordinal": 2,
+              "mediaIndex": 2,
+              "sourceId": 35,
+              "sourceSlot": 0,
+              "previewUrl": "/view?filename=%E5%9B%BE%E7%89%87_20261115153508_43_2.jpg&type=input"
+            },
+            {
+              "type": "text",
+              "text": ", including face shape, eyes, eyebrows, nose, mouth, ears, hairline and skin tone.\r\n\r\nsummary:\r\n[reference generation + audio reference] A calm ten-second live-action shot of two siblings sheltering inside a dim empty shop while a warm community shelter light remains visible at a distance.\r\n\r\nretention_analysis:\r\nVisual: fully_preserved. Preserve the facial identity and hairstyle of Subject 1 and Subject 2 from "
+            },
+            {
+              "type": "mention",
+              "token": "@图片1",
+              "tag": "<Picture 1>",
+              "label": "图片1",
+              "fullLabel": "图片_20261115153506_41_2.jpg",
+              "filename": "图片_20261115153506_41_2.jpg",
+              "mediaType": "image",
+              "referenceMode": "index",
+              "ordinal": 1,
+              "mediaIndex": 1,
+              "sourceId": 35,
+              "sourceSlot": 0,
+              "previewUrl": "/view?filename=%E5%9B%BE%E7%89%87_20261115153506_41_2.jpg&type=input"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "mention",
+              "token": "@图片2",
+              "tag": "<Picture 2>",
+              "label": "图片2",
+              "fullLabel": "图片_20261115153508_43_2.jpg",
+              "filename": "图片_20261115153508_43_2.jpg",
+              "mediaType": "image",
+              "referenceMode": "index",
+              "ordinal": 2,
+              "mediaIndex": 2,
+              "sourceId": 35,
+              "sourceSlot": 0,
+              "previewUrl": "/view?filename=%E5%9B%BE%E7%89%87_20261115153508_43_2.jpg&type=input"
+            },
+            {
+              "type": "text",
+              "text": ".\r\nAudio: reference. Use "
+            },
+            {
+              "type": "mention",
+              "token": "@音频1",
+              "tag": "<Audio 1>",
+              "label": "音频1",
+              "fullLabel": "child_girl.wav",
+              "filename": "child_girl.wav",
+              "mediaType": "audio",
+              "referenceMode": "index",
+              "ordinal": 1,
+              "mediaIndex": 3,
+              "sourceId": 35,
+              "sourceSlot": 0,
+              "previewUrl": "/view?filename=child_girl.wav&type=input"
+            },
+            {
+              "type": "text",
+              "text": " only for Subject 2's voice timbre and gentle speaking tone.\r\n\r\ndetailed_description:\r\nCinematic live-action footage with soft motivated light and subtle film grain. Real human skin with natural texture, real fabric and hair, true-to-life color and proportions.\r\n[Shot 1]\r\nBegin at the children's eye level with a restrained chest-up two-shot inside the dim empty shop. Both children stand or remain close beside the stationary interior side of the rolling shutter. Subject 1 wears everyday full clothing consistent with the reference and stays close to Subject 2. Subject 2 also wears everyday full clothing consistent with the reference and scene. Subject 1 lightly but tensely holds the edge of Subject 2's sleeve with one hand; the hold communicates unease without tugging, pulling, or restricting her movement. Subject 2 turns toward him with a calm, reassuring expression and keeps her attention close to him.\r\nSubject 2 then shifts her eyes only slightly toward a narrow opening in the shutter, where a distant community shelter entrance glows with warm light. A non-speaking attendant may appear only as a small, indistinct presence at the distant entrance, with no identifying details. The street beyond remains distant and unreadable, with only soft indistinct shapes; no figure approaches, no threat becomes visible, and the shutter remains closed and stationary.\r\nNear the midpoint, Subject 2 turns only slightly toward Subject 1 and gives him one restrained reassuring look. She then delivers the only line in this shot: <Subject 2> (S1) says slowly and softly, <d>看见那盏灯了吗？</d> Use "
+            },
+            {
+              "type": "mention",
+              "token": "@音频1",
+              "tag": "<Audio 1>",
+              "label": "音频1",
+              "fullLabel": "child_girl.wav",
+              "filename": "child_girl.wav",
+              "mediaType": "audio",
+              "referenceMode": "index",
+              "ordinal": 1,
+              "mediaIndex": 3,
+              "sourceId": 35,
+              "sourceSlot": 0,
+              "previewUrl": "/view?filename=child_girl.wav&type=input"
+            },
+            {
+              "type": "text",
+              "text": " only to reference her natural childlike timbre and gentle delivery. Keep her mouth movement natural and synchronized only to this line, without exaggerated widening, facial stretching, or sudden head movement. Subject 1 listens with his mouth closed and does not speak. End with Subject 2 looking toward the warm shelter light and Subject 1 remaining close beside her inside the shop.\r\nUse one very slow eye-level camera drift with no cut, reset, zoom reversal, or location change. Keep both faces clear and unobstructed throughout. The final frame remains calm and readable: the shutter is closed behind them, the warm shelter light is visible ahead, and neither child moves outside.\r\n\r\noverall_soundscape:\r\nSoft room tone, a faint distant exterior hush, one low indistinct sound from far away, a subtle fabric rustle, and Subject 2's quiet line. Keep every sound restrained and non-startling. No other voices. No music.\r\n\r\nnon_diegetic_music:\r\nN/A\n"
+            }
+          ]
+        },
+        "minimax_h3_prompt_view_mode": "structured",
+        "minimax_h3_prompt_optimizer": {
+          "enabled": true,
+          "api_format": "openai",
+          "api_url": "https://zz.211b.site",
+          "model": "gpt-5.6-terra",
+          "scene_guide": "none",
+          "read_media": true
+        }
+      },
+      "inputs": [
+        {
+          "label": "H3 模型组合",
+          "name": "h3_bundle",
+          "type": "MINIMAX_H3_BUNDLE",
+          "link": 35
+        },
+        {
+          "label": "Media",
+          "name": "media",
+          "shape": 7,
+          "type": "*",
+          "link": 39
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Model",
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            27
+          ]
+        },
+        {
+          "label": "H3 Context",
+          "name": "h3_context",
+          "type": "MINIMAX_H3_CONTEXT",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "widgets_values": [
+        "参考生视频",
+        "subject_definitions:\r\n<Subject 1> is the child photographed in <Picture 1>. Preserve the child's recognizable facial identity and visible features from <Picture 1>, including face shape, eyes, eyebrows, nose, mouth, ears, hairline and skin tone.\r\n<Subject 2> is the child photographed in <Picture 2>. Preserve the child's recognizable facial identity and visible features from <Picture 2>, including face shape, eyes, eyebrows, nose, mouth, ears, hairline and skin tone.\r\n\r\nsummary:\r\n[reference generation + audio reference] A calm ten-second live-action shot of two siblings sheltering inside a dim empty shop while a warm community shelter light remains visible at a distance.\r\n\r\nretention_analysis:\r\nVisual: fully_preserved. Preserve the facial identity and hairstyle of Subject 1 and Subject 2 from <Picture 1> and <Picture 2>.\r\nAudio: reference. Use <Audio 1> only for Subject 2's voice timbre and gentle speaking tone.\r\n\r\ndetailed_description:\r\nCinematic live-action footage with soft motivated light and subtle film grain. Real human skin with natural texture, real fabric and hair, true-to-life color and proportions.\r\n[Shot 1]\r\nBegin at the children's eye level with a restrained chest-up two-shot inside the dim empty shop. Both children stand or remain close beside the stationary interior side of the rolling shutter. Subject 1 wears everyday full clothing consistent with the reference and stays close to Subject 2. Subject 2 also wears everyday full clothing consistent with the reference and scene. Subject 1 lightly but tensely holds the edge of Subject 2's sleeve with one hand; the hold communicates unease without tugging, pulling, or restricting her movement. Subject 2 turns toward him with a calm, reassuring expression and keeps her attention close to him.\r\nSubject 2 then shifts her eyes only slightly toward a narrow opening in the shutter, where a distant community shelter entrance glows with warm light. A non-speaking attendant may appear only as a small, indistinct presence at the distant entrance, with no identifying details. The street beyond remains distant and unreadable, with only soft indistinct shapes; no figure approaches, no threat becomes visible, and the shutter remains closed and stationary.\r\nNear the midpoint, Subject 2 turns only slightly toward Subject 1 and gives him one restrained reassuring look. She then delivers the only line in this shot: <Subject 2> (S1) says slowly and softly, <d>看见那盏灯了吗？</d> Use <Audio 1> only to reference her natural childlike timbre and gentle delivery. Keep her mouth movement natural and synchronized only to this line, without exaggerated widening, facial stretching, or sudden head movement. Subject 1 listens with his mouth closed and does not speak. End with Subject 2 looking toward the warm shelter light and Subject 1 remaining close beside her inside the shop.\r\nUse one very slow eye-level camera drift with no cut, reset, zoom reversal, or location change. Keep both faces clear and unobstructed throughout. The final frame remains calm and readable: the shutter is closed behind them, the warm shelter light is visible ahead, and neither child moves outside.\r\n\r\noverall_soundscape:\r\nSoft room tone, a faint distant exterior hush, one low indistinct sound from far away, a subtle fabric rustle, and Subject 2's quiet line. Keep every sound restrained and non-startling. No other voices. No music.\r\n\r\nnon_diegetic_music:\r\nN/A\n",
+        "480P",
+        "16:9",
+        1344,
+        1344,
+        10,
+        true,
+        24,
+        "首帧优先",
+        "1K 面积（约1MP）",
+        "按序号",
+        false,
+        "通用"
+      ],
+      "widgets_values_named": {
+        "mode": "参考生视频",
+        "prompt": "subject_definitions:\r\n<Subject 1> is the child photographed in <Picture 1>. Preserve the child's recognizable facial identity and visible features from <Picture 1>, including face shape, eyes, eyebrows, nose, mouth, ears, hairline and skin tone.\r\n<Subject 2> is the child photographed in <Picture 2>. Preserve the child's recognizable facial identity and visible features from <Picture 2>, including face shape, eyes, eyebrows, nose, mouth, ears, hairline and skin tone.\r\n\r\nsummary:\r\n[reference generation + audio reference] A calm ten-second live-action shot of two siblings sheltering inside a dim empty shop while a warm community shelter light remains visible at a distance.\r\n\r\nretention_analysis:\r\nVisual: fully_preserved. Preserve the facial identity and hairstyle of Subject 1 and Subject 2 from <Picture 1> and <Picture 2>.\r\nAudio: reference. Use <Audio 1> only for Subject 2's voice timbre and gentle speaking tone.\r\n\r\ndetailed_description:\r\nCinematic live-action footage with soft motivated light and subtle film grain. Real human skin with natural texture, real fabric and hair, true-to-life color and proportions.\r\n[Shot 1]\r\nBegin at the children's eye level with a restrained chest-up two-shot inside the dim empty shop. Both children stand or remain close beside the stationary interior side of the rolling shutter. Subject 1 wears everyday full clothing consistent with the reference and stays close to Subject 2. Subject 2 also wears everyday full clothing consistent with the reference and scene. Subject 1 lightly but tensely holds the edge of Subject 2's sleeve with one hand; the hold communicates unease without tugging, pulling, or restricting her movement. Subject 2 turns toward him with a calm, reassuring expression and keeps her attention close to him.\r\nSubject 2 then shifts her eyes only slightly toward a narrow opening in the shutter, where a distant community shelter entrance glows with warm light. A non-speaking attendant may appear only as a small, indistinct presence at the distant entrance, with no identifying details. The street beyond remains distant and unreadable, with only soft indistinct shapes; no figure approaches, no threat becomes visible, and the shutter remains closed and stationary.\r\nNear the midpoint, Subject 2 turns only slightly toward Subject 1 and gives him one restrained reassuring look. She then delivers the only line in this shot: <Subject 2> (S1) says slowly and softly, <d>看见那盏灯了吗？</d> Use <Audio 1> only to reference her natural childlike timbre and gentle delivery. Keep her mouth movement natural and synchronized only to this line, without exaggerated widening, facial stretching, or sudden head movement. Subject 1 listens with his mouth closed and does not speak. End with Subject 2 looking toward the warm shelter light and Subject 1 remaining close beside her inside the shop.\r\nUse one very slow eye-level camera drift with no cut, reset, zoom reversal, or location change. Keep both faces clear and unobstructed throughout. The final frame remains calm and readable: the shutter is closed behind them, the warm shelter light is visible ahead, and neither child moves outside.\r\n\r\noverall_soundscape:\r\nSoft room tone, a faint distant exterior hush, one low indistinct sound from far away, a subtle fabric rustle, and Subject 2's quiet line. Keep every sound restrained and non-startling. No other voices. No music.\r\n\r\nnon_diegetic_music:\r\nN/A\n",
+        "resolution": "480P",
+        "aspect_ratio": "16:9",
+        "width": 1344,
+        "height": 1344,
+        "seconds": 10,
+        "advanced": true,
+        "fps": 24,
+        "keyframe_role": "首帧优先",
+        "ref_image_size": "1K 面积（约1MP）",
+        "reference_mention_mode": "按序号",
+        "prompt_optimizer_settings": false,
+        "prompt_optimizer_scene_guide": "通用"
+      }
+    },
+    {
+      "id": 35,
+      "type": "MiniMaxH3EasyMediaLoader",
+      "pos": [
+        -469.4537067891823,
+        -557.6228910371415
+      ],
+      "size": [
+        320,
+        366
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MiniMaxH3EasyMediaLoader",
+        "media_loader_state": "{\"images\":[{\"filename\":\"图片_20261115153506_41_2.jpg\"},{\"filename\":\"图片_20261115153508_43_2.jpg\"}],\"audios\":[{\"filename\":\"child_girl.wav\"}],\"videos\":[]}"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "媒体包",
+          "name": "media_bundle",
+          "type": "MINIMAX_H3_MEDIA_BUNDLE",
+          "links": [
+            39
+          ]
+        }
+      ],
+      "widgets_values": [
+        "{\"images\":[{\"filename\":\"图片_20261115153506_41_2.jpg\"},{\"filename\":\"图片_20261115153508_43_2.jpg\"}],\"audios\":[{\"filename\":\"child_girl.wav\"}],\"videos\":[]}"
+      ],
+      "widgets_values_named": {
+        "media_state": "{\"images\":[{\"filename\":\"图片_20261115153506_41_2.jpg\"},{\"filename\":\"图片_20261115153508_43_2.jpg\"}],\"audios\":[{\"filename\":\"child_girl.wav\"}],\"videos\":[]}"
+      }
+    }
+  ],
+  "links": [
+    [
+      5,
+      13,
+      0,
+      4,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      6,
+      13,
+      1,
+      8,
+      4,
+      "LATENT"
+    ],
+    [
+      7,
+      6,
+      0,
+      8,
+      0,
+      "NOISE"
+    ],
+    [
+      8,
+      4,
+      0,
+      8,
+      1,
+      "GUIDER"
+    ],
+    [
+      9,
+      7,
+      0,
+      8,
+      2,
+      "SAMPLER"
+    ],
+    [
+      10,
+      5,
+      0,
+      8,
+      3,
+      "SIGMAS"
+    ],
+    [
+      11,
+      8,
+      0,
+      9,
+      0,
+      "LATENT"
+    ],
+    [
+      12,
+      8,
+      1,
+      10,
+      0,
+      "LATENT"
+    ],
+    [
+      13,
+      13,
+      2,
+      9,
+      1,
+      "VAE"
+    ],
+    [
+      14,
+      13,
+      3,
+      10,
+      1,
+      "VAE"
+    ],
+    [
+      15,
+      9,
+      0,
+      11,
+      0,
+      "IMAGE"
+    ],
+    [
+      19,
+      2,
+      1,
+      13,
+      0,
+      "MINIMAX_H3_CONTEXT"
+    ],
+    [
+      27,
+      2,
+      0,
+      24,
+      0,
+      "MODEL"
+    ],
+    [
+      36,
+      24,
+      0,
+      34,
+      0,
+      "MODEL"
+    ],
+    [
+      37,
+      34,
+      0,
+      4,
+      0,
+      "MODEL"
+    ],
+    [
+      38,
+      34,
+      0,
+      5,
+      0,
+      "MODEL"
+    ],
+    [
+      16,
+      10,
+      0,
+      11,
+      2,
+      "AUDIO"
+    ],
+    [
+      18,
+      13,
+      4,
+      11,
+      1,
+      "FLOAT"
+    ],
+    [
+      28,
+      11,
+      0,
+      25,
+      0,
+      "VIDEO"
+    ],
+    [
+      17,
+      11,
+      0,
+      12,
+      0,
+      "VIDEO"
+    ],
+    [
+      35,
+      1,
+      0,
+      2,
+      0,
+      "MINIMAX_H3_BUNDLE"
+    ],
+    [
+      39,
+      35,
+      0,
+      2,
+      1,
+      "MINIMAX_H3_MEDIA_BUNDLE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "model",
+      "bounding": [
+        531.0288731315221,
+        -864.0384567097077,
+        510.46656905933025,
+        269.60456647521823
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "Fast Generation",
+      "bounding": [
+        534.7859868836375,
+        -584.8228312898407,
+        504.874217351257,
+        332.0169181043701
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Sampling",
+      "bounding": [
+        1057.859053026726,
+        -718.9799883516353,
+        532.6183788163173,
+        462.81032836602253
+      ],
+      "color": "#8AA",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "Decode & Assemble",
+      "bounding": [
+        1602.5953083909699,
+        -507.97935702252255,
+        466.89356750488196,
+        249.3031837524412
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "frontendVersion": "1.61.16",
+    "VHS_latentpreview": false,
+    "ds": {
+      "scale": 1,
+      "offset": [
+        -711.8814686724065,
+        1034.4466608326313
+      ]
+    },
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true,
+    "linearData": {
+      "inputs": [],
+      "outputs": []
+    }
+  },
+  "version": 0.4,
+  "seed_widgets": {
+    "6": 0
+  }
+}
