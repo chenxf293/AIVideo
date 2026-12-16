@@ -4,16 +4,16 @@
 
 ## 分工
 
-- **线上 AI**：根据项目资料生成大纲、章节和故事。
-- **Copilot**：准备线上 AI 提示词、归档用户确认的结果、编写与审核分镜，并更新项目进度和视频记录。
+- **线上 AI**：根据项目资料生成并审核大纲、章节和故事。
+- **Copilot**：调用对应技能准备生成与审核提示词、归档结果；默认编写并自查分镜，同时更新项目进度和视频记录。
 - **用户**：确认故事、分镜和生成视频等关键阶段；已确认版本不覆盖。
 
 ## 开始使用
 
 1. 在 VS Code 中打开本仓库，查看 `.github/copilot-instructions.md`，并按任务查阅相应技能文件。
 2. 确定主题、目标时长及是否包含转场；建立 `topics/<日期-主题>/` 项目资料目录。
-3. 需要大纲、章节或故事时，让 Copilot 根据 `prompts-template/` 和 `.github/skills/screenwriter/SKILL.md` 准备提示词，再交给线上 AI 生成。Copilot 默认不代写故事。
-4. 将线上 AI 的完整结果保存到项目对应文件，按规范审核并确认故事。
+3. 创建、完善或修改大纲、章节、故事，或审核这些内容时，Copilot 调用 `.github/skills/write-outline/SKILL.md`、`.github/skills/write-chapters/SKILL.md`、`.github/skills/write-story/SKILL.md` 或 `.github/skills/review-script/SKILL.md` 中的对应技能。默认由线上 AI 撰写并审核，Copilot 按最新 `prompts-template/` 准备提示词；用户明确指定 Copilot 时，才由 Copilot 直接撰写或审核。
+4. 将线上 AI 的结果保存至对应项目文件。生成和审核分开进行；Copilot 为线上 AI 审核准备 `prompts-template/审核.md` 对应提示词，并按规范保留审核过程和版本。
 5. 确认故事、人物设定和所需素材后，一次编写一个分镜。先自查，再审核并等待用户确认。
 6. 用户生成视频后，确认是否通过；通过后记录实际参数和视频路径，再继续下一镜。
 

@@ -1,6 +1,6 @@
 ---
 name: h3-storyboard
-description: 把已确认的故事写成 MiniMax H3（ComfyUI-MiniMaxH3-Easy）分镜提示词，一次只写一个分镜。写分镜或修改分镜提示词时使用。
+description: 用户请求创作或修改 H3 分镜时使用；默认由 Copilot 一次写一个分镜并完成自查。
 ---
 
 # H3 分镜师
