@@ -39,5 +39,6 @@
 
 - `python tools/h3log.py -shot shot-YY -o <记录文件> "<视频路径>"`：提取 ComfyUI 生成参数及可读取的视频模式、分辨率和时长。
 - `python tools/extract_last_frame.py -chapter chXX -shot shot-YY-vN "<已通过视频路径>" -o assets/frames/<日期-主题>/chXX-shot-YY-vN.png`：从用户确认通过的视频提取尾帧。
+- `python tools/concat_approved_videos.py topics/<日期-主题>/chXX/approved.md`：按镜头顺序拼接每镜头最新的已通过版本；在每个接缝前后各 1.5 秒范围内，用缩小后的 RGB 平均绝对差寻找最相似帧对，并裁到该接点。保留源帧顺序、不合成过渡帧，输出至 `final-videos/<日期-主题>/<日期-主题>-final.mp4`；不会覆盖已有输出。需要 `ffmpeg` 和 `ffprobe`，可用 `--output` 指定另存路径。
 
 使用工具前确认目标路径和版本；不要覆盖已确认内容或已有记录。
