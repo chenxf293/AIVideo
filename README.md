@@ -27,7 +27,7 @@
 
 ## 常用工作流
 
-工作流 JSON 位于仓库根目录 `workflows/`。根据任务目标选择并核对实际节点输入，不要只按文件名推断：
+工作流 JSON 位于仓库根目录 `workflows/`。各工作流特点和参数限制见[工作流指南](workflows/README.md)。根据任务目标选择并核对实际节点输入，不要只按文件名推断：
 
 1. `1.MiniMax_H3_Easy.json`：普通生成。
 2. `2.MiniMax_H3_Easy_Selected_Video_Refine.json`：修订指定视频。
