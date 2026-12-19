@@ -6,7 +6,7 @@
 
 - **线上 AI**：根据项目资料生成并审核大纲、章节和故事。
 - **Copilot**：调用对应技能准备交给线上 AI 的生成与初始审核提示词、归档结果；默认编写分镜并交给 reviewer 子智能体评审、按反馈修改，同时更新项目进度和视频记录。
-- **用户**：确认故事、分镜和生成视频等关键阶段；已通过视频对应版本不覆盖。
+- **用户**：确认故事和生成视频等关键阶段；已通过视频对应版本不覆盖。
 
 ## 开始使用
 
@@ -14,7 +14,7 @@
 2. 确定主题、目标时长及是否包含转场；建立 `topics/<日期-主题>/` 项目资料目录。
 3. 创建、完善或修改大纲、章节、故事，或审核这些内容时，Copilot 调用 `.github/skills/write-outline/SKILL.md`、`.github/skills/write-chapters/SKILL.md`、`.github/skills/write-story/SKILL.md` 或 `.github/skills/review-script/SKILL.md` 中的对应技能。默认由线上 AI 撰写并审核，Copilot 按最新 `prompts-template/` 准备提示词；用户明确指定 Copilot 时，才由 Copilot 直接撰写或审核。
 4. 将线上 AI 的结果保存至对应项目文件。线上 AI 审核时，Copilot 只提供一次初始审核提示词，后续由用户在同一对话中继续；指定 Copilot 审核时，直接调用 reviewer 智能体评审并根据意见修改、复审，最多 3 轮。
-5. 确认故事、人物设定和所需素材后，由 Copilot 一次编写一个分镜，写完直接交给 reviewer 子智能体评审；根据返回意见修改并复审，最多 3 轮，之后等待用户确认。
+5. 确认故事、人物设定和所需素材后，由 Copilot 一次编写一个分镜，写完直接交给 reviewer 子智能体评审；根据返回意见修改并复审，最多 3 轮，审核通过后直接等待视频生成。生成前用户可提出修改意见。
 6. 用户生成视频后，确认是否通过；通过后记录实际参数和视频路径，再继续下一镜。
 
 ## 路径约定
@@ -22,7 +22,7 @@
 - **仓库根目录基准**：`.github/`、`prompts-template/`、`tools/`、`workflows/`、`assets/` 和 `videos/<日期-主题>/`。
 - **项目资料基准**：`topics/<日期-主题>/` 下的 `progress.md`、`bible.md`、`outline/`、`chapters/`、`prompts/` 和 `chXX/`。
 - 素材集中保存在仓库根目录 `assets/`，按类别建索引；尾帧保存在 `assets/frames/<日期-主题>/`。项目目录树和索引规则见 [项目规范](.github/copilot-instructions.md#项目目录状态与版本)。
-- 各镜头使用 `shot-YY` 编号。初稿 `shot-YY.md` 的版本标识为 `v1`；评审及视频通过前直接修订当前稿；用户确认视频通过后返工修改时另存为新的 `shot-YY-vN.md`。
+- 各镜头使用 `shot-YY` 编号。初稿 `shot-YY.md` 的版本标识为 `v1`；评审及视频通过前直接修订当前稿；用户确认视频通过后返工修改时另存为新的 `shot-YY-vN.md`。视频通过后只保留对应分镜版本，删除同一镜头其他分镜文件。
 - `progress.md` 是项目进度的唯一状态来源；`approved.md` 和 `rework.md` 采用追加记录。
 
 ## 常用工作流
