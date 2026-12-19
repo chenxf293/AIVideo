@@ -6,7 +6,7 @@
 
 - **线上 AI**：根据项目资料生成并审核大纲、章节和故事。
 - **Copilot**：调用对应技能准备交给线上 AI 的生成与初始审核提示词、归档结果；默认编写分镜并交给 reviewer 子智能体评审、按反馈修改，同时更新项目进度和视频记录。
-- **用户**：确认故事、分镜和生成视频等关键阶段；已确认版本不覆盖。
+- **用户**：确认故事、分镜和生成视频等关键阶段；已通过视频对应版本不覆盖。
 
 ## 开始使用
 
@@ -22,7 +22,7 @@
 - **仓库根目录基准**：`.github/`、`prompts-template/`、`tools/`、`workflows/`、`assets/` 和 `videos/<日期-主题>/`。
 - **项目资料基准**：`topics/<日期-主题>/` 下的 `progress.md`、`bible.md`、`outline/`、`chapters/`、`prompts/` 和 `chXX/`。
 - 素材集中保存在仓库根目录 `assets/`，按类别建索引；尾帧保存在 `assets/frames/<日期-主题>/`。项目目录树和索引规则见 [项目规范](.github/copilot-instructions.md#项目目录状态与版本)。
-- 各镜头使用 `shot-YY` 编号。初稿 `shot-YY.md` 的版本标识为 `v1`；用户确认后冻结，修改另存为新的 `shot-YY-vN.md`。
+- 各镜头使用 `shot-YY` 编号。初稿 `shot-YY.md` 的版本标识为 `v1`；评审及视频通过前直接修订当前稿；用户确认视频通过后返工修改时另存为新的 `shot-YY-vN.md`。
 - `progress.md` 是项目进度的唯一状态来源；`approved.md` 和 `rework.md` 采用追加记录。
 
 ## 常用工作流
@@ -41,4 +41,4 @@
 - `python tools/extract_last_frame.py -chapter chXX -shot shot-YY-vN "<已通过视频路径>" -o assets/frames/<日期-主题>/chXX-shot-YY-vN.png`：从用户确认通过的视频提取尾帧。
 - `python tools/concat_approved_videos.py topics/<日期-主题>/chXX/approved.md`：按镜头顺序拼接每镜头最新的已通过版本；在每个接缝前后各 1.5 秒范围内，用缩小后的 RGB 平均绝对差寻找最相似帧对，并裁到该接点。保留源帧顺序、不合成过渡帧，输出至 `final-videos/<日期-主题>/<日期-主题>-final.mp4`；不会覆盖已有输出。需要 `ffmpeg` 和 `ffprobe`，可用 `--output` 指定另存路径。
 
-使用工具前确认目标路径和版本；不要覆盖已确认内容或已有记录。
+使用工具前确认目标路径和版本；遵循总规范的版本规则，不覆盖已通过视频对应分镜或已有记录。

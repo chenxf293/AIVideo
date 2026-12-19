@@ -5,7 +5,7 @@ description: 用户请求审核大纲、章节表或故事时调用；默认准�
 
 # 大纲、章节与故事审核
 
-按[总规范](../../copilot-instructions.md)执行审核、版本与用户确认流程。审核标准和输出格式以最新 `prompts-template/审核.md` 为准。
+按[总规范](../../copilot-instructions.md)执行审核、版本与用户确认流程。按对象阶段选择检查项，尚未要求产出的细节不作为缺陷。审核标准和输出格式以最新 `prompts-template/审核.md` 为准。
 
 ## 线上 AI
 

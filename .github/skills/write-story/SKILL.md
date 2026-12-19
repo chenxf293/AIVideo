@@ -13,7 +13,7 @@ description: 用户开始创建、完善或修改某一章短片故事时调用�
 
 ## 执行
 
-- 线上 AI 撰写时，按最新 `prompts-template/03-故事.md` 准备提示词，附必要上游资料。结果归档至项目 `chXX/story.md`，随后调用 review-script。
+- 线上 AI 撰写时，按最新 `prompts-template/03-故事.md` 准备提示词，附必要上游资料，填写本章目标时长及邻章衔接信息；首末章缺少相邻章节时注明。结果归档至项目 `chXX/story.md`，随后调用 review-script。
 - 用户指定 Copilot 撰写时，直接写入上述文件并更新进度。变更已确认内容遵循总规范的影响分析和审批。
 
 ## 辅助技能
