@@ -42,6 +42,8 @@ def main() -> int:
         "-1",
         "-i",
         str(video),
+        "-vf",
+        "reverse",
         "-frames:v",
         "1",
         "-q:v",
